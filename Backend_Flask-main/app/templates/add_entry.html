@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Adicionar Nova Senha</h1>
+<form method="POST">
+    <label>E-mail:</label>
+    <input type="email" name="login" required autocomplete="off"><br><br>
+
+    <label>Senha:</label>
+    <input type="password" name="password" id="password" autocomplete="new-password"><br><br>
+
+    <input type="checkbox" id="show_password" onclick="togglePassword()">
+    <label for="show_password">Visualizar senha?</label><br><br>
+
+    <label>Serviço:</label>
+    <select name="service" required>
+        <option value="">Selecione...</option>
+        <option value="Facebook">Facebook</option>
+        <option value="Twitch">Twitch</option>
+        <option value="Amazon">Amazon</option>
+        <option value="X">X</option>
+        <option value="Gmail">Gmail</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Salvar</button>
+
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById("password");
+            const checkbox = document.getElementById("show_password");
+            if (checkbox.checked) {
+                passwordField.type = "text";
+            } else {
+                passwordField.type = "password";
+            }
+        }
+    </script>
+</form>
+<a href="{{ url_for('main.list_entry') }}">Voltar</a>
+
+</body>
+</html>

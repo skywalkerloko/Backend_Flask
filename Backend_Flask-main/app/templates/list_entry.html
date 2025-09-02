@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Gerenciador de Senhas</h1>
+<a href="{{ url_for('main.add_entry') }}">Adicionar Nova Senha</a>
+<table border="1" cellpadding="5">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Login</th>
+        <th>Serviço</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for entry in entries %}
+    <tr>
+        <td>{{ entry.id }}</td>
+        <td>{{ entry.login }}</td>
+        <td>{{ entry.service }}</td>
+        <td>
+            <a href="{{ url_for('main.view_password', id=entry.id) }}">Visualizar</a> |
+            <a href="{{ url_for('main.edit_password', id=entry.id) }}">Editar</a> |
+            <a href="{{ url_for('main.delete_entry', id=entry.id) }}" onclick="return confirm('Tem certeza que deseja deletar?');">Deletar</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>
